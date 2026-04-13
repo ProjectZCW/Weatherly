@@ -562,3 +562,24 @@ loadJSPDF().then(() => {
 
 updateHistoryUI();
 getWeather("Москва");
+
+// ===== ПРОВЕРКА ПОДДЕРЖКИ НА ТЕЛЕФОНЕ =====
+function checkMobileFeatures() {
+    // Проверка геолокации
+    if (!navigator.geolocation) {
+        console.log('Геолокация не поддерживается');
+        const locBtn = document.getElementById('locationBtn');
+        if (locBtn) locBtn.style.opacity = '0.5';
+    }
+    
+    // Проверка голоса
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        console.log('Голосовой ввод не поддерживается');
+        const micBtn = document.getElementById('micBtn');
+        if (micBtn) micBtn.style.opacity = '0.5';
+    }
+}
+
+// Вызови при загрузке
+checkMobileFeatures();

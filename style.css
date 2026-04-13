@@ -730,3 +730,208 @@ body.landscape .search-history {
         min-width: 150px;
     }
 }
+/* ===== ТЕЛЕФОН: УЛУЧШЕННАЯ АДАПТАЦИЯ ===== */
+
+/* Для экранов до 600px */
+@media (max-width: 600px) {
+    /* Контейнер */
+    .container {
+        padding: 15px !important;
+        margin: 10px !important;
+        border-radius: 30px !important;
+    }
+    
+    /* Навигация - делаем компактной */
+    .navbar {
+        flex-direction: column !important;
+        gap: 10px !important;
+        margin-bottom: 15px !important;
+    }
+    
+    .nav-links {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+    
+    .nav-link {
+        padding: 6px 12px !important;
+        font-size: 0.8rem !important;
+    }
+    
+    /* Логотип */
+    .logo-text {
+        font-size: 1.2rem !important;
+    }
+    
+    .logo-icon {
+        font-size: 1.5rem !important;
+    }
+    
+    /* Заголовок */
+    .header h1 {
+        font-size: 1.3rem !important;
+    }
+    
+    .subtitle {
+        font-size: 0.7rem !important;
+    }
+    
+    /* Поиск */
+    .search-box {
+        flex-direction: column !important;
+        gap: 8px !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+    
+    #cityInput {
+        padding: 12px 15px !important;
+        background: rgba(255,255,255,0.1) !important;
+        border-radius: 30px !important;
+        font-size: 14px !important;
+    }
+    
+    #searchBtn, .mic-btn, .location-btn {
+        padding: 10px 15px !important;
+        justify-content: center !important;
+        font-size: 0.9rem !important;
+    }
+    
+    .search-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .search-box > div {
+        display: flex;
+        gap: 8px;
+    }
+    
+    /* Температура */
+    .temp {
+        font-size: 2.8rem !important;
+    }
+    
+    .city-name {
+        font-size: 1.3rem !important;
+    }
+    
+    /* Детали погоды - 2x2 сетка */
+    .details {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+    }
+    
+    .detail {
+        padding: 8px 5px !important;
+    }
+    
+    .detail-value {
+        font-size: 0.9rem !important;
+    }
+    
+    .detail-label {
+        font-size: 0.6rem !important;
+    }
+    
+    /* Часы */
+    .live-clock {
+        font-size: 0.8rem !important;
+        padding: 8px !important;
+        gap: 5px !important;
+    }
+    
+    /* История поиска */
+    .search-history {
+        gap: 5px !important;
+        margin-bottom: 15px !important;
+    }
+    
+    .history-label {
+        font-size: 0.6rem !important;
+    }
+    
+    .history-btn {
+        padding: 4px 10px !important;
+        font-size: 0.6rem !important;
+    }
+    
+    /* Карточка погоды */
+    .weather-card {
+        padding: 20px 15px !important;
+    }
+    
+    /* Текстовое описание */
+    .weather-text-card {
+        flex-direction: column !important;
+        text-align: center !important;
+        padding: 15px !important;
+    }
+    
+    .weather-text-content {
+        font-size: 0.8rem !important;
+    }
+    
+    /* Карта */
+    #map {
+        height: 180px !important;
+    }
+    
+    /* График */
+    .chart-container canvas {
+        height: 150px !important;
+    }
+    
+    /* Термометр */
+    .thermometer-bg {
+        width: 30px !important;
+        height: 100px !important;
+    }
+    
+    .thermometer-value {
+        font-size: 1rem !important;
+    }
+    
+    /* Совет дня */
+    .weather-tip {
+        padding: 8px 12px !important;
+        font-size: 0.7rem !important;
+    }
+    
+    /* Футер */
+    footer {
+        font-size: 0.6rem !important;
+    }
+}
+
+/* Для очень маленьких экранов (до 400px) */
+@media (max-width: 400px) {
+    .container {
+        padding: 10px !important;
+    }
+    
+    .temp {
+        font-size: 2.2rem !important;
+    }
+    
+    .city-name {
+        font-size: 1.1rem !important;
+    }
+    
+    .nav-link {
+        padding: 4px 8px !important;
+        font-size: 0.7rem !important;
+    }
+    
+    .details {
+        gap: 5px !important;
+    }
+    
+    .detail-value {
+        font-size: 0.8rem !important;
+    }
+}

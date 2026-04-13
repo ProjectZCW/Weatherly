@@ -2,38 +2,47 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weatherly | Факты о погоде</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Weatherly | Факты</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="dark-bg"></div>
-    <div class="stars-field"><div class="star-layer layer1"></div><div class="star-layer layer2"></div><div class="star-layer layer3"></div></div>
+    <div class="stars-field">
+        <div class="star-layer layer1"></div>
+        <div class="star-layer layer2"></div>
+        <div class="star-layer layer3"></div>
+    </div>
     <div class="moon"><div class="moon-crater"></div><div class="moon-glow"></div></div>
 
     <div class="container">
         <nav class="navbar">
-            <div class="logo"><span class="logo-icon">🌙</span><span class="logo-text">Weatherly</span></div>
-            <div class="nav-links">
-                <a href="index.html" class="nav-link"><span>🏠</span> Главная</a>
-                <a href="forecast.html" class="nav-link"><span>📅</span> Прогноз</a>
-                <a href="compare.html" class="nav-link"><span>⚖️</span> Сравнение</a>
-                <a href="facts.html" class="nav-link active"><span>📚</span> Факты</a>
-                <a href="about.html" class="nav-link"><span>ℹ️</span> О проекте</a>
+            <div class="logo">
+                <span class="logo-icon">🌙</span>
+                <span class="logo-text">Weatherly</span>
             </div>
-            <div class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span></div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">🏠</a>
+                <a href="forecast.html" class="nav-link">📅</a>
+                <a href="compare.html" class="nav-link">⚖️</a>
+                <a href="facts.html" class="nav-link active">📚</a>
+                <a href="about.html" class="nav-link">ℹ️</a>
+            </div>
+            <div class="theme-toggle" id="themeToggle">
+                <span class="theme-icon">🌙</span>
+            </div>
         </nav>
 
         <div class="header">
-            <h1>📚 Интересные факты о погоде</h1>
-            <p class="subtitle">Узнай что-то новое каждый день</p>
+            <h1>📚 Факты о погоде</h1>
+            <p class="subtitle">Интересное каждый день</p>
         </div>
 
         <div class="facts-container">
             <div class="fact-card" id="factCard">
                 <div class="fact-icon" id="factIcon">🌪️</div>
-                <div class="fact-text" id="factText">Загрузка факта...</div>
+                <div class="fact-text" id="factText">Загрузка...</div>
                 <div class="fact-number" id="factNumber">#1</div>
             </div>
             <button class="next-fact-btn" id="nextFactBtn">🎲 Следующий факт</button>
@@ -44,7 +53,7 @@
             <div class="daily-fact-content" id="dailyFact">Загрузка...</div>
         </div>
 
-        <footer><p>🌙 Интересные факты о погоде | Обновляется каждый день</p></footer>
+        <footer><p>🌙 Weatherly | Интересные факты | 2026</p></footer>
     </div>
 
     <script src="facts.js"></script>

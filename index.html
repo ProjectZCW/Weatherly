@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Weatherly | Полная версия</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Weatherly | Погода</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -28,58 +28,71 @@
     <div class="fireflies" id="fireflies"></div>
 
     <div class="container">
+        <!-- КОМПАКТНАЯ НАВИГАЦИЯ ДЛЯ ТЕЛЕФОНА -->
         <nav class="navbar">
-            <div class="logo"><span class="logo-icon">🌙</span><span class="logo-text">Weatherly</span></div>
-            <div class="nav-links">
-                <a href="index.html" class="nav-link active"><span>🏠</span> Главная</a>
-                <a href="forecast.html" class="nav-link"><span>📅</span> Прогноз</a>
-                <a href="compare.html" class="nav-link"><span>⚖️</span> Сравнение</a>
-                <a href="facts.html" class="nav-link"><span>📚</span> Факты</a>
-                <a href="about.html" class="nav-link"><span>ℹ️</span> О проекте</a>
+            <div class="logo">
+                <span class="logo-icon">🌙</span>
+                <span class="logo-text">Weatherly</span>
             </div>
-            <div class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span></div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">🏠</a>
+                <a href="forecast.html" class="nav-link">📅</a>
+                <a href="compare.html" class="nav-link">⚖️</a>
+                <a href="facts.html" class="nav-link">📚</a>
+                <a href="about.html" class="nav-link">ℹ️</a>
+            </div>
+            <div class="theme-toggle" id="themeToggle">
+                <span class="theme-icon">🌙</span>
+            </div>
         </nav>
         
         <div class="header">
             <div class="greeting" id="greeting"></div>
-            <h1>Погода в реальном времени</h1>
-            <p class="subtitle">Актуальные данные с OpenMeteo API</p>
+            <h1>Погода сейчас</h1>
+            <p class="subtitle">OpenMeteo API</p>
         </div>
 
+        <!-- БЕГУЩИЕ ЧАСЫ -->
         <div class="live-clock" id="liveClock">
             <span class="clock-icon">🕐</span>
             <span id="clockTime">--:--:--</span>
             <span id="clockDate">--</span>
         </div>
         
+        <!-- ПОИСК С КНОПКАМИ -->
         <div class="search-wrapper">
             <div class="search-box">
-                <input type="text" id="cityInput" placeholder="Например, Москва" value="Москва">
-                <button id="searchBtn"><span>🔍</span><span>Узнать</span></button>
-                <button id="micBtn" class="mic-btn" title="Голосовой поиск"><span>🎤</span></button>
-                <button id="locationBtn" class="location-btn" title="Моё местоположение"><span>📍</span></button>
+                <input type="text" id="cityInput" placeholder="Город" value="Москва">
+                <div style="display: flex; gap: 8px;">
+                    <button id="searchBtn">🔍</button>
+                    <button id="micBtn" class="mic-btn" title="Голосовой поиск">🎤</button>
+                    <button id="locationBtn" class="location-btn" title="Моё местоположение">📍</button>
+                </div>
             </div>
         </div>
 
+        <!-- ИСТОРИЯ ПОИСКА -->
         <div class="search-history" id="searchHistory">
             <span class="history-label">📜 Недавние:</span>
             <div class="history-buttons" id="historyButtons"></div>
             <button class="clear-history" id="clearHistory">✖</button>
         </div>
 
+        <!-- КАРТОЧКА ПОГОДЫ -->
         <div id="weatherResult" class="weather-card">
-            <div class="loading"><div class="spinner"></div><div class="pulse-text">Загрузка погоды...</div></div>
+            <div class="loading"><div class="spinner"></div><div class="pulse-text">Загрузка...</div></div>
         </div>
 
+        <!-- ДОП. ИНФОРМАЦИЯ (ВОСХОД/ЗАКАТ) -->
         <div class="extra-info" id="extraInfo" style="display: none;">
             <div class="sun-times">
                 <div class="sun-item">🌅 Восход: <span id="sunrise">--:--</span></div>
                 <div class="sun-item">🌇 Закат: <span id="sunset">--:--</span></div>
-                <div class="sun-item">⏳ Световой день: <span id="dayLength">--</span></div>
+                <div class="sun-item">⏳ День: <span id="dayLength">--</span></div>
             </div>
         </div>
 
-        <!-- Анимированный термометр -->
+        <!-- ТЕРМОМЕТР -->
         <div class="thermometer-container" id="thermometerContainer" style="display: none;">
             <h3>🌡️ Ощущается как</h3>
             <div class="thermometer">
@@ -90,36 +103,29 @@
             </div>
         </div>
 
+        <!-- ГРАФИК ТЕМПЕРАТУРЫ -->
         <div class="chart-container" id="chartContainer" style="display: none;">
             <h3>📈 Температура на неделю</h3>
             <canvas id="tempChart" width="400" height="200"></canvas>
         </div>
 
+        <!-- КАРТА -->
         <div class="map-container" id="mapContainer" style="display: none;">
             <h3>🗺️ Положение города</h3>
             <div id="map" style="height: 250px; border-radius: 20px;"></div>
         </div>
 
+        <!-- СОВЕТ ДНЯ -->
         <div class="weather-tip" id="weatherTip">
             <span class="tip-icon">💡</span>
-            <span class="tip-text">Совет: попробуй города: Токио, Лондон, Нью-Йорк</span>
+            <span class="tip-text">Совет: попробуй города: Москва, Лондон, Токио</span>
         </div>
 
         <footer>
-            <p>🌙 Данные: OpenMeteo | Реальное время | Колледжный проект | 2026</p>
+            <p>🌙 Weatherly | Колледжный проект 2026</p>
         </footer>
     </div>
 
     <script src="script.js"></script>
-    <!-- Счетчик просмотров -->
-<div class="page-counter" id="pageCounter"></div>
-
-<script>
-    // Счетчик просмотров страницы
-    let views = localStorage.getItem('pageViews') || 0;
-    views++;
-    localStorage.setItem('pageViews', views);
-    document.getElementById('pageCounter').innerHTML = `👁️ Просмотров: ${views}`;
-</script>
 </body>
 </html>

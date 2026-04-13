@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>Weatherly | О проекте</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
@@ -14,11 +14,8 @@
         <div class="star-layer layer2"></div>
         <div class="star-layer layer3"></div>
     </div>
-    <div class="moon">
-        <div class="moon-crater"></div>
-        <div class="moon-glow"></div>
-    </div>
-    
+    <div class="moon"><div class="moon-crater"></div><div class="moon-glow"></div></div>
+
     <div class="container">
         <nav class="navbar">
             <div class="logo">
@@ -26,15 +23,17 @@
                 <span class="logo-text">Weatherly</span>
             </div>
             <div class="nav-links">
-                <a href="index.html" class="nav-link"><span>🏠</span> Главная</a>
-                <a href="forecast.html" class="nav-link"><span>📅</span> Прогноз</a>
-                <a href="about.html" class="nav-link active"><span>ℹ️</span> О проекте</a>
+                <a href="index.html" class="nav-link">🏠</a>
+                <a href="forecast.html" class="nav-link">📅</a>
+                <a href="compare.html" class="nav-link">⚖️</a>
+                <a href="facts.html" class="nav-link">📚</a>
+                <a href="about.html" class="nav-link active">ℹ️</a>
             </div>
             <div class="theme-toggle" id="themeToggle">
                 <span class="theme-icon">🌙</span>
             </div>
         </nav>
-        
+
         <div class="header">
             <h1>ℹ️ О проекте</h1>
             <p class="subtitle">Колледжный проект по информатике</p>
@@ -44,76 +43,45 @@
             <div class="about-card floating-card">
                 <div class="about-icon">🌤️</div>
                 <h2>О сайте</h2>
-                <p>Weatherly — современный веб-сервис для получения актуальной информации о погоде в любой точке мира. Сайт использует реальные данные с метеоспутников.</p>
+                <p>Weatherly — сервис для получения актуальной погоды с OpenMeteo API.</p>
             </div>
 
             <div class="about-card floating-card delay-1">
                 <div class="about-icon">🛠️</div>
                 <h2>Технологии</h2>
                 <ul class="tech-list">
-                    <li><span class="tech-badge">HTML5</span> Структура страниц</li>
-                    <li><span class="tech-badge">CSS3</span> Анимации + тёмная тема</li>
-                    <li><span class="tech-badge">JavaScript</span> Логика + API</li>
-                    <li><span class="tech-badge">Leaflet.js</span> Интерактивная карта</li>
-                    <li><span class="tech-badge">Chart.js</span> Графики температуры</li>
-                    <li><span class="tech-badge">OpenMeteo</span> Данные о погоде</li>
+                    <li><span class="tech-badge">HTML5</span> Структура</li>
+                    <li><span class="tech-badge">CSS3</span> Анимации</li>
+                    <li><span class="tech-badge">JS</span> Логика + API</li>
+                    <li><span class="tech-badge">Chart.js</span> Графики</li>
                 </ul>
             </div>
 
             <div class="about-card floating-card delay-2">
                 <div class="about-icon">📊</div>
-                <h2>Функционал</h2>
+                <h2>Функции</h2>
                 <ul class="tech-list">
-                    <li>✅ Текущая погода в реальном времени</li>
-                    <li>✅ Прогноз на 5 дней + график</li>
-                    <li>✅ Интерактивная карта города</li>
-                    <li>✅ Восход/закат + длительность дня</li>
-                    <li>✅ История поиска (localStorage)</li>
-                    <li>✅ Анимации под погоду</li>
-                    <li>✅ Бегущие часы</li>
-                    <li>✅ Советы дня</li>
+                    <li>✅ Текущая погода</li>
+                    <li>✅ Прогноз на 5 дней</li>
+                    <li>✅ Сравнение городов</li>
+                    <li>✅ Геолокация и голос</li>
+                    <li>✅ Экспорт в PDF</li>
                 </ul>
             </div>
 
             <div class="about-card floating-card delay-3">
                 <div class="about-icon">🎓</div>
                 <h2>О разработчике</h2>
-                <p>Проект выполнен студентом колледжа в рамках курса по информатике. Все технологии были изучены и применены самостоятельно.</p>
+                <p>Проект выполнен студентом колледжа в рамках курса по информатике.</p>
                 <div class="developer-info">
-                    <div class="dev-stat">
-                        <span class="stat-value">81%</span>
-                        <span class="stat-label">Сделано разработчиком</span>
-                    </div>
-                    <div class="dev-stat">
-                        <span class="stat-value">2026</span>
-                        <span class="stat-label">Год создания</span>
-                    </div>
-                    <div class="dev-stat">
-                        <span class="stat-value">10+</span>
-                        <span class="stat-label">Функций</span>
-                    </div>
-                </div>
-                <div class="progress-bar-container" style="margin-top: 15px;">
-                    <div class="progress-label" style="font-size: 0.7rem; color: #888; margin-bottom: 5px;">Прогресс проекта</div>
-                    <div class="progress-bar-bg" style="background: rgba(255,255,255,0.1); border-radius: 10px; height: 8px; overflow: hidden;">
-                        <div class="progress-bar-fill" style="width: 81%; background: linear-gradient(135deg, #8b5cf6, #ec4899); height: 100%; border-radius: 10px; animation: progressFill 1.5s ease-out;"></div>
-                    </div>
-                    <div style="text-align: right; font-size: 0.7rem; color: #8b5cf6; margin-top: 3px;">81%</div>
+                    <div class="dev-stat"><span class="stat-value">81%</span><span class="stat-label">Сделано мной</span></div>
+                    <div class="dev-stat"><span class="stat-value">2026</span><span class="stat-label">Год</span></div>
                 </div>
             </div>
         </div>
 
-        <footer>
-            <p>🌍 Колледжный проект | Все права защищены | Версия 2.0</p>
-        </footer>
+        <footer><p>🌙 Weatherly | Колледжный проект | 2026</p></footer>
     </div>
-
-    <style>
-        @keyframes progressFill {
-            from { width: 0%; }
-            to { width: 81%; }
-        }
-    </style>
 
     <script src="about.js"></script>
 </body>
