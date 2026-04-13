@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Weatherly | Полная версия</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dark-bg" id="dynamicBg"></div>
+    <div class="stars-field">
+        <div class="star-layer layer1"></div>
+        <div class="star-layer layer2"></div>
+        <div class="star-layer layer3"></div>
+    </div>
+    <div class="weather-effects" id="weatherEffects">
+        <div class="sun"></div>
+        <div class="rain-container"></div>
+        <div class="snow-container"></div>
+        <div class="clouds-effect"></div>
+        <div class="lightning-effect"></div>
+    </div>
+    <div class="moon"><div class="moon-crater"></div><div class="moon-glow"></div></div>
+    <div class="fireflies" id="fireflies"></div>
+
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo"><span class="logo-icon">🌙</span><span class="logo-text">Weatherly</span></div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active"><span>🏠</span> Главная</a>
+                <a href="forecast.html" class="nav-link"><span>📅</span> Прогноз</a>
+                <a href="compare.html" class="nav-link"><span>⚖️</span> Сравнение</a>
+                <a href="facts.html" class="nav-link"><span>📚</span> Факты</a>
+                <a href="about.html" class="nav-link"><span>ℹ️</span> О проекте</a>
+            </div>
+            <div class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span></div>
+        </nav>
+        
+        <div class="header">
+            <div class="greeting" id="greeting"></div>
+            <h1>Погода в реальном времени</h1>
+            <p class="subtitle">Актуальные данные с OpenMeteo API</p>
+        </div>
+
+        <div class="live-clock" id="liveClock">
+            <span class="clock-icon">🕐</span>
+            <span id="clockTime">--:--:--</span>
+            <span id="clockDate">--</span>
+        </div>
+        
+        <div class="search-wrapper">
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Например, Москва" value="Москва">
+                <button id="searchBtn"><span>🔍</span><span>Узнать</span></button>
+                <button id="micBtn" class="mic-btn" title="Голосовой поиск"><span>🎤</span></button>
+                <button id="locationBtn" class="location-btn" title="Моё местоположение"><span>📍</span></button>
+            </div>
+        </div>
+
+        <div class="search-history" id="searchHistory">
+            <span class="history-label">📜 Недавние:</span>
+            <div class="history-buttons" id="historyButtons"></div>
+            <button class="clear-history" id="clearHistory">✖</button>
+        </div>
+
+        <div id="weatherResult" class="weather-card">
+            <div class="loading"><div class="spinner"></div><div class="pulse-text">Загрузка погоды...</div></div>
+        </div>
+
+        <div class="extra-info" id="extraInfo" style="display: none;">
+            <div class="sun-times">
+                <div class="sun-item">🌅 Восход: <span id="sunrise">--:--</span></div>
+                <div class="sun-item">🌇 Закат: <span id="sunset">--:--</span></div>
+                <div class="sun-item">⏳ Световой день: <span id="dayLength">--</span></div>
+            </div>
+        </div>
+
+        <!-- Анимированный термометр -->
+        <div class="thermometer-container" id="thermometerContainer" style="display: none;">
+            <h3>🌡️ Ощущается как</h3>
+            <div class="thermometer">
+                <div class="thermometer-bg">
+                    <div class="thermometer-fill" id="thermometerFill"></div>
+                </div>
+                <div class="thermometer-value" id="thermometerValue">0°C</div>
+            </div>
+        </div>
+
+        <div class="chart-container" id="chartContainer" style="display: none;">
+            <h3>📈 Температура на неделю</h3>
+            <canvas id="tempChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="map-container" id="mapContainer" style="display: none;">
+            <h3>🗺️ Положение города</h3>
+            <div id="map" style="height: 250px; border-radius: 20px;"></div>
+        </div>
+
+        <div class="weather-tip" id="weatherTip">
+            <span class="tip-icon">💡</span>
+            <span class="tip-text">Совет: попробуй города: Токио, Лондон, Нью-Йорк</span>
+        </div>
+
+        <footer>
+            <p>🌙 Данные: OpenMeteo | Реальное время | Колледжный проект | 2026</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- Счетчик просмотров -->
+<div class="page-counter" id="pageCounter"></div>
+
+<script>
+    // Счетчик просмотров страницы
+    let views = localStorage.getItem('pageViews') || 0;
+    views++;
+    localStorage.setItem('pageViews', views);
+    document.getElementById('pageCounter').innerHTML = `👁️ Просмотров: ${views}`;
+</script>
+</body>
+</html>

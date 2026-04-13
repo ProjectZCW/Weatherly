@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherly | Сравнение городов</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dark-bg"></div>
+    <div class="stars-field"><div class="star-layer layer1"></div><div class="star-layer layer2"></div><div class="star-layer layer3"></div></div>
+    <div class="moon"><div class="moon-crater"></div><div class="moon-glow"></div></div>
+
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo"><span class="logo-icon">🌙</span><span class="logo-text">Weatherly</span></div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><span>🏠</span> Главная</a>
+                <a href="forecast.html" class="nav-link"><span>📅</span> Прогноз</a>
+                <a href="compare.html" class="nav-link active"><span>⚖️</span> Сравнение</a>
+                <a href="facts.html" class="nav-link"><span>📚</span> Факты</a>
+                <a href="about.html" class="nav-link"><span>ℹ️</span> О проекте</a>
+            </div>
+            <div class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span></div>
+        </nav>
+
+        <div class="header">
+            <h1>⚖️ Сравнение погоды</h1>
+            <p class="subtitle">Сравни погоду в двух городах (можно писать по-русски 🇷🇺)</p>
+        </div>
+
+        <div class="compare-container">
+            <div class="compare-city">
+                <h3>📍 Город 1</h3>
+                <div class="search-box small-search">
+                    <input type="text" id="city1Input" placeholder="Например: Москва" value="Москва">
+                    <button id="searchCity1Btn">🔍</button>
+                </div>
+                <div id="city1Result" class="compare-card">
+                    <div class="loading-small">⏳ Введите город</div>
+                </div>
+            </div>
+
+            <div class="vs-divider">
+                <span class="vs-icon">VS</span>
+                <button class="swap-btn" id="swapBtn" title="Поменять города">🔄</button>
+            </div>
+
+            <div class="compare-city">
+                <h3>📍 Город 2</h3>
+                <div class="search-box small-search">
+                    <input type="text" id="city2Input" placeholder="Например: Санкт-Петербург" value="Санкт-Петербург">
+                    <button id="searchCity2Btn">🔍</button>
+                </div>
+                <div id="city2Result" class="compare-card">
+                    <div class="loading-small">⏳ Введите город</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="compare-chart-container" id="compareChartContainer" style="display: none;">
+            <h3>📊 Сравнение температур</h3>
+            <canvas id="compareChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="weather-tip">
+            <span class="tip-icon">💡</span>
+            <span class="tip-text">Подсказка: можно писать города по-русски — Москва, Лондон, Париж, Берлин</span>
+        </div>
+
+        <footer><p>🌙 Сравнение погоды в реальном времени | 2026</p></footer>
+    </div>
+
+    <script src="compare.js"></script>
+</body>
+</html>
