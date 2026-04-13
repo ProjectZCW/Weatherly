@@ -17,6 +17,10 @@
     </div>
     <div class="moon"><div class="moon-crater"></div><div class="moon-glow"></div></div>
 
+    <div class="butterflies" id="butterflies"></div>
+    <div class="waves"><div class="wave"></div><div class="wave wave2"></div></div>
+    <div class="leaves" id="leaves"></div>
+
     <div class="container">
         <nav class="navbar">
             <div class="logo">
@@ -76,6 +80,86 @@
 
         <footer><p>🌙 Weatherly | Сравнение городов | 2026</p></footer>
     </div>
+
+    <script>
+        function createButterflies() {
+            const container = document.getElementById('butterflies');
+            if (!container) return;
+            for (let i = 0; i < 12; i++) {
+                const butterfly = document.createElement('div');
+                butterfly.className = 'butterfly';
+                butterfly.textContent = ['🦋', '🦋', '🦋', '🦋', '🦋'][Math.floor(Math.random() * 5)];
+                butterfly.style.left = Math.random() * 100 + '%';
+                butterfly.style.top = Math.random() * 100 + '%';
+                butterfly.style.animationDelay = Math.random() * 15 + 's';
+                butterfly.style.animationDuration = 12 + Math.random() * 10 + 's';
+                butterfly.style.fontSize = (Math.random() * 15 + 20) + 'px';
+                container.appendChild(butterfly);
+            }
+        }
+        
+        function createStars() {
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'twinkling-star';
+                star.style.position = 'fixed';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                star.style.backgroundColor = `rgba(255, 255, 255, ${Math.random() * 0.5 + 0.3})`;
+                star.style.borderRadius = '50%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = 1 + Math.random() * 2 + 's';
+                star.style.pointerEvents = 'none';
+                star.style.zIndex = '0';
+                document.body.appendChild(star);
+            }
+        }
+        
+        function createFloatingCircles() {
+            for (let i = 0; i < 15; i++) {
+                const circle = document.createElement('div');
+                circle.className = 'floating-circle';
+                circle.style.position = 'fixed';
+                circle.style.left = Math.random() * 100 + '%';
+                circle.style.top = Math.random() * 100 + '%';
+                circle.style.width = (Math.random() * 200 + 50) + 'px';
+                circle.style.height = circle.style.width;
+                circle.style.background = `radial-gradient(circle, rgba(${100 + Math.random() * 100}, ${50 + Math.random() * 100}, ${150 + Math.random() * 100}, 0.1), transparent)`;
+                circle.style.animationDelay = Math.random() * 8 + 's';
+                circle.style.animationDuration = 10 + Math.random() * 10 + 's';
+                circle.style.pointerEvents = 'none';
+                circle.style.zIndex = '0';
+                document.body.appendChild(circle);
+            }
+        }
+        
+        function createLeaves() {
+            const container = document.getElementById('leaves');
+            if (!container) return;
+            const leaves = ['🍃', '🍂', '🍁', '🍃', '🍂'];
+            for (let i = 0; i < 20; i++) {
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf';
+                leaf.textContent = leaves[Math.floor(Math.random() * leaves.length)];
+                leaf.style.left = Math.random() * 100 + '%';
+                leaf.style.top = '-20px';
+                leaf.style.animationDelay = Math.random() * 15 + 's';
+                leaf.style.animationDuration = 6 + Math.random() * 5 + 's';
+                leaf.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                leaf.style.opacity = Math.random() * 0.5 + 0.2;
+                container.appendChild(leaf);
+            }
+        }
+        
+        setTimeout(() => {
+            createButterflies();
+            createStars();
+            createFloatingCircles();
+            createLeaves();
+        }, 100);
+    </script>
 
     <script src="compare.js"></script>
 </body>

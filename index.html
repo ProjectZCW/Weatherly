@@ -11,12 +11,17 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
+    <!-- ФОНОВЫЕ ЭФФЕКТЫ -->
     <div class="dark-bg" id="dynamicBg"></div>
+    
+    <!-- ЗВЁЗДЫ -->
     <div class="stars-field">
         <div class="star-layer layer1"></div>
         <div class="star-layer layer2"></div>
         <div class="star-layer layer3"></div>
     </div>
+    
+    <!-- ПОГОДНЫЕ ЭФФЕКТЫ -->
     <div class="weather-effects" id="weatherEffects">
         <div class="sun"></div>
         <div class="rain-container"></div>
@@ -24,11 +29,31 @@
         <div class="clouds-effect"></div>
         <div class="lightning-effect"></div>
     </div>
-    <div class="moon"><div class="moon-crater"></div><div class="moon-glow"></div></div>
+    
+    <!-- ЛУНА -->
+    <div class="moon">
+        <div class="moon-crater"></div>
+        <div class="moon-glow"></div>
+    </div>
+    
+    <!-- СВЕТЛЯЧКИ -->
     <div class="fireflies" id="fireflies"></div>
 
+    <!-- БАБОЧКИ -->
+    <div class="butterflies" id="butterflies"></div>
+
+    <!-- ВОЛНЫ -->
+    <div class="waves">
+        <div class="wave"></div>
+        <div class="wave wave2"></div>
+    </div>
+
+    <!-- ЛИСТЬЯ -->
+    <div class="leaves" id="leaves"></div>
+
+    <!-- ОСНОВНОЙ КОНТЕЙНЕР -->
     <div class="container">
-        <!-- КОМПАКТНАЯ НАВИГАЦИЯ ДЛЯ ТЕЛЕФОНА -->
+        <!-- НАВИГАЦИЯ -->
         <nav class="navbar">
             <div class="logo">
                 <span class="logo-icon">🌙</span>
@@ -46,6 +71,7 @@
             </div>
         </nav>
         
+        <!-- ЗАГОЛОВОК -->
         <div class="header">
             <div class="greeting" id="greeting"></div>
             <h1>Погода сейчас</h1>
@@ -59,7 +85,7 @@
             <span id="clockDate">--</span>
         </div>
         
-        <!-- ПОИСК С КНОПКАМИ -->
+        <!-- ПОИСК -->
         <div class="search-wrapper">
             <div class="search-box">
                 <input type="text" id="cityInput" placeholder="Город" value="Москва">
@@ -83,7 +109,7 @@
             <div class="loading"><div class="spinner"></div><div class="pulse-text">Загрузка...</div></div>
         </div>
 
-        <!-- ДОП. ИНФОРМАЦИЯ (ВОСХОД/ЗАКАТ) -->
+        <!-- ДОП. ИНФОРМАЦИЯ -->
         <div class="extra-info" id="extraInfo" style="display: none;">
             <div class="sun-times">
                 <div class="sun-item">🌅 Восход: <span id="sunrise">--:--</span></div>
@@ -103,7 +129,7 @@
             </div>
         </div>
 
-        <!-- ГРАФИК ТЕМПЕРАТУРЫ -->
+        <!-- ГРАФИК -->
         <div class="chart-container" id="chartContainer" style="display: none;">
             <h3>📈 Температура на неделю</h3>
             <canvas id="tempChart" width="400" height="200"></canvas>
@@ -125,6 +151,97 @@
             <p>🌙 Weatherly | Колледжный проект 2026</p>
         </footer>
     </div>
+
+    <!-- СКРИПТЫ ДЛЯ АНИМАЦИЙ -->
+    <script>
+        // СОЗДАЁМ БАБОЧЕК
+        function createButterflies() {
+            const container = document.getElementById('butterflies');
+            if (!container) return;
+            for (let i = 0; i < 12; i++) {
+                const butterfly = document.createElement('div');
+                butterfly.className = 'butterfly';
+                const butterflies = ['🦋', '🦋', '🦋', '🦋', '🦋', '🦋'];
+                butterfly.textContent = butterflies[Math.floor(Math.random() * butterflies.length)];
+                butterfly.style.left = Math.random() * 100 + '%';
+                butterfly.style.top = Math.random() * 100 + '%';
+                butterfly.style.animationDelay = Math.random() * 15 + 's';
+                butterfly.style.animationDuration = 12 + Math.random() * 10 + 's';
+                butterfly.style.fontSize = (Math.random() * 15 + 20) + 'px';
+                container.appendChild(butterfly);
+            }
+        }
+        
+        // СОЗДАЁМ МЕРЦАЮЩИЕ ЗВЁЗДЫ
+        function createStars() {
+            for (let i = 0; i < 60; i++) {
+                const star = document.createElement('div');
+                star.className = 'twinkling-star';
+                star.style.position = 'fixed';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = (Math.random() * 4 + 1) + 'px';
+                star.style.height = star.style.width;
+                star.style.backgroundColor = `rgba(255, 255, 255, ${Math.random() * 0.5 + 0.3})`;
+                star.style.borderRadius = '50%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                star.style.animationDuration = 1 + Math.random() * 3 + 's';
+                star.style.pointerEvents = 'none';
+                star.style.zIndex = '0';
+                document.body.appendChild(star);
+            }
+        }
+        
+        // СОЗДАЁМ ПЛАВАЮЩИЕ КРУГИ
+        function createFloatingCircles() {
+            for (let i = 0; i < 20; i++) {
+                const circle = document.createElement('div');
+                circle.className = 'floating-circle';
+                circle.style.position = 'fixed';
+                circle.style.left = Math.random() * 100 + '%';
+                circle.style.top = Math.random() * 100 + '%';
+                circle.style.width = (Math.random() * 250 + 50) + 'px';
+                circle.style.height = circle.style.width;
+                circle.style.borderRadius = '50%';
+                circle.style.background = `radial-gradient(circle, rgba(${100 + Math.random() * 100}, ${50 + Math.random() * 100}, ${150 + Math.random() * 100}, 0.1), transparent)`;
+                circle.style.animationDelay = Math.random() * 8 + 's';
+                circle.style.animationDuration = 12 + Math.random() * 12 + 's';
+                circle.style.pointerEvents = 'none';
+                circle.style.zIndex = '0';
+                document.body.appendChild(circle);
+            }
+        }
+        
+        // СОЗДАЁМ ЛИСТЬЯ
+        function createLeaves() {
+            const container = document.getElementById('leaves');
+            if (!container) return;
+            const leaves = ['🍃', '🍂', '🍁', '🍃', '🍂', '🍁', '🍃'];
+            for (let i = 0; i < 25; i++) {
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf';
+                leaf.style.position = 'fixed';
+                leaf.textContent = leaves[Math.floor(Math.random() * leaves.length)];
+                leaf.style.left = Math.random() * 100 + '%';
+                leaf.style.top = '-20px';
+                leaf.style.animationDelay = Math.random() * 15 + 's';
+                leaf.style.animationDuration = 6 + Math.random() * 6 + 's';
+                leaf.style.fontSize = (Math.random() * 15 + 18) + 'px';
+                leaf.style.opacity = Math.random() * 0.5 + 0.2;
+                leaf.style.pointerEvents = 'none';
+                leaf.style.zIndex = '0';
+                container.appendChild(leaf);
+            }
+        }
+        
+        // ЗАПУСКАЕМ ВСЕ АНИМАЦИИ
+        setTimeout(() => {
+            createButterflies();
+            createStars();
+            createFloatingCircles();
+            createLeaves();
+        }, 100);
+    </script>
 
     <script src="script.js"></script>
 </body>
