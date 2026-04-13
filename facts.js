@@ -1,3 +1,5 @@
+// ===== ИНТЕРЕСНЫЕ ФАКТЫ О ПОГОДЕ (ПОЛНАЯ ВЕРСИЯ) =====
+
 const weatherFacts = [
     { icon: '🌪️', text: 'Самая высокая температура на Земле была зафиксирована в Долине Смерти, США — +56.7°C' },
     { icon: '❄️', text: 'Самая низкая температура на Земле была зафиксирована в Антарктиде — -89.2°C' },
@@ -17,6 +19,7 @@ const weatherFacts = [
 
 let currentFactIndex = 0;
 
+// Факт дня (сохраняется в localStorage)
 function getDailyFact() {
     const today = new Date().toDateString();
     const savedDay = localStorage.getItem('factDay');
@@ -33,6 +36,7 @@ function getDailyFact() {
     return weatherFacts[factIndex];
 }
 
+// Отображение факта с анимацией
 function displayFact(index) {
     const fact = weatherFacts[index];
     document.getElementById('factIcon').textContent = fact.icon;
@@ -45,6 +49,7 @@ function displayFact(index) {
     setTimeout(() => card.style.animation = 'fadeInScale 0.5s ease', 10);
 }
 
+// Случайный факт
 function getRandomFact() {
     let newIndex;
     do {

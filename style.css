@@ -1179,3 +1179,786 @@ body.landscape .search-history {
         filter: brightness(1.2);
     }
 }
+/* ===== ПРИЯТНЫЕ УЛУЧШЕНИЯ ===== */
+
+/* 1. ПЛАВНЫЕ ПЕРЕХОДЫ НА ВСЁ */
+* {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 2. МЯГКИЕ ТЕНИ И СКРУГЛЕНИЯ */
+.container, .weather-card, .forecast-day, .about-card, .fact-card, .compare-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.weather-card:hover, .forecast-day:hover, .about-card:hover, .fact-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 15px 30px rgba(139, 92, 246, 0.2);
+}
+
+/* 3. ПРИЯТНЫЙ ГРАДИЕНТ ДЛЯ КАРТОЧЕК */
+.weather-card, .forecast-day, .compare-card {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(236, 72, 153, 0.25));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* 4. МЯГКОЕ СВЕЧЕНИЕ ПРИ НАВЕДЕНИИ НА КНОПКИ */
+#searchBtn, .mic-btn, .location-btn, .export-pdf-btn, .next-fact-btn {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#searchBtn:hover, .mic-btn:hover, .location-btn:hover, .export-pdf-btn:hover, .next-fact-btn:hover {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+/* 5. ПЛАВНОЕ ПОЯВЛЕНИЕ ЭЛЕМЕНТОВ */
+.weather-card, .forecast-day, .about-card, .fact-card, .compare-card {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 6. ПРИЯТНЫЙ СКРОЛЛБАР */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+}
+
+/* 7. ПРИЯТНЫЙ ТЕКСТ С ЛЁГКОЙ ТЕНЬЮ */
+.city-name, .temp, .weather-desc, .forecast-date, .forecast-temp {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 8. МЯГКИЙ ГЛОСС ЭФФЕКТ НА КАРТОЧКАХ */
+.weather-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.weather-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+}
+
+.weather-card:hover::before {
+    opacity: 1;
+}
+
+/* 9. ПРИЯТНЫЕ ИКОНКИ С АНИМАЦИЕЙ */
+.weather-desc img, .forecast-icon, .about-icon, .fact-icon {
+    transition: all 0.3s ease;
+}
+
+.weather-desc img:hover, .forecast-icon:hover, .about-icon:hover, .fact-icon:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* 10. МЯГКИЙ БЛЮР ФОНА */
+.container {
+    backdrop-filter: blur(15px);
+    background: rgba(10, 10, 26, 0.75);
+}
+
+/* 11. ПРИЯТНЫЕ СПИННЕР ЗАГРУЗКИ */
+.spinner {
+    border: 3px solid rgba(139, 92, 246, 0.2);
+    border-top-color: #8b5cf6;
+    border-right-color: #ec4899;
+    border-radius: 50%;
+    animation: spin 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 12. ПРИЯТНЫЙ ЭФФЕКТ ДЛЯ ИНПУТА */
+#cityInput {
+    transition: all 0.3s ease;
+}
+
+#cityInput:focus {
+    transform: scale(1.01);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+/* 13. ПРИЯТНЫЙ ЭФФЕКТ ДЛЯ ТЕМПЕРАТУРЫ */
+.temp {
+    transition: all 0.3s ease;
+}
+
+.temp:hover {
+    transform: scale(1.02);
+    text-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+}
+
+/* 14. МЯГКИЕ ТОСТ-УВЕДОМЛЕНИЯ */
+.toast {
+    backdrop-filter: blur(20px);
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 50px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* 15. ПРИЯТНЫЙ ГРАДИЕНТ ДЛЯ ФУТЕРА */
+footer {
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+    padding: 12px;
+    border-radius: 30px;
+}
+
+/* 16. ПЛАВНОЕ ПОЯВЛЕНИЕ ТОСТОВ */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* 17. МЯГКИЙ ЭФФЕКТ ДЛЯ ИСТОРИИ ПОИСКА */
+.history-btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.history-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(139, 92, 246, 0.5);
+}
+
+/* 18. ПРИЯТНЫЙ ЭФФЕКТ ДЛЯ ГРАФИКА */
+.chart-container canvas {
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+    transition: all 0.3s ease;
+}
+
+.chart-container canvas:hover {
+    filter: drop-shadow(0 8px 20px rgba(139, 92, 246, 0.3));
+}
+
+/* 19. МЯГКИЙ ЭФФЕКТ ДЛЯ КАРТЫ */
+#map {
+    transition: all 0.3s ease;
+    filter: brightness(0.9) contrast(1.1);
+}
+
+#map:hover {
+    filter: brightness(1) contrast(1);
+    transform: scale(1.01);
+}
+
+/* 20. ПРИЯТНЫЙ ЭФФЕКТ ДЛЯ ТЕРМОМЕТРА */
+.thermometer-fill {
+    transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 21. МЯГКОЕ ОФОРМЛЕНИЕ ТЕКСТОВОГО ОПИСАНИЯ */
+.weather-text-card {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.weather-text-card:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(236, 72, 153, 0.15));
+}
+
+/* 22. ПРИЯТНАЯ АНИМАЦИЯ ДЛЯ БАБОЧЕК */
+.butterfly {
+    filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.5));
+}
+
+/* 23. МЯГКИЙ ЭФФЕКТ ДЛЯ ЛУНЫ */
+.moon {
+    transition: all 0.5s ease;
+}
+
+.moon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(255, 230, 200, 0.8);
+}
+
+/* 24. ПРИЯТНЫЙ ЭФФЕКТ ДЛЯ СОВЕТА ДНЯ */
+.weather-tip {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.weather-tip:hover {
+    background: rgba(139, 92, 246, 0.15);
+    transform: translateY(-2px);
+}
+
+/* 25. МЯГКАЯ АДАПТАЦИЯ ПОД ТЕЛЕФОН */
+@media (max-width: 600px) {
+    .weather-card:hover, .forecast-day:hover, .about-card:hover {
+        transform: translateY(-2px) scale(1.005);
+    }
+    
+    .temp:hover {
+        transform: scale(1.01);
+    }
+}
+/* ===== СВЕТЛАЯ ТЕМА — ВСЁ ЧЁТКО ВИДНО ===== */
+
+body.light-theme {
+    background: linear-gradient(135deg, #e8e8f0 0%, #d0d0e0 100%);
+}
+
+body.light-theme .container {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* ВСЕ ЗАГОЛОВКИ И ТЕКСТ — ТЁМНЫЕ */
+body.light-theme .header h1,
+body.light-theme .city-name,
+body.light-theme .temp,
+body.light-theme .weather-desc,
+body.light-theme .detail-label,
+body.light-theme .detail-value,
+body.light-theme .forecast-date,
+body.light-theme .forecast-temp,
+body.light-theme .forecast-desc,
+body.light-theme .about-card h2,
+body.light-theme .about-card p,
+body.light-theme .tech-list li,
+body.light-theme .fact-text,
+body.light-theme .compare-city-name,
+body.light-theme .compare-temp,
+body.light-theme .compare-desc,
+body.light-theme .compare-wind,
+body.light-theme .chart-container h3,
+body.light-theme .map-container h3,
+body.light-theme .thermometer-container h3,
+body.light-theme .sun-times,
+body.light-theme .live-clock,
+body.light-theme .greeting,
+body.light-theme .weather-tip,
+body.light-theme .weather-text-content,
+body.light-theme .fact-number,
+body.light-theme .daily-fact-content,
+body.light-theme .daily-fact h3 {
+    color: #1a1a2e !important;
+}
+
+/* ВТОРОСТЕПЕННЫЙ ТЕКСТ */
+body.light-theme .subtitle,
+body.light-theme .date,
+body.light-theme .history-label,
+body.light-theme footer p,
+body.light-theme .detail-label,
+body.light-theme .forecast-desc {
+    color: #555555 !important;
+}
+
+/* КАРТОЧКИ — СВЕТЛЫЕ С ЧЁТКИМИ ГРАНИЦАМИ */
+body.light-theme .weather-card,
+body.light-theme .forecast-day,
+body.light-theme .about-card,
+body.light-theme .fact-card,
+body.light-theme .compare-card,
+body.light-theme .weather-text-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(0, 0, 0, 0.15) !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ДЕТАЛИ В КАРТОЧКАХ */
+body.light-theme .detail {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme .detail:hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ПОИСК */
+body.light-theme .search-box {
+    background: #ffffff !important;
+    border: 1px solid #cccccc !important;
+}
+
+body.light-theme #cityInput {
+    color: #1a1a2e !important;
+    background: transparent !important;
+}
+
+body.light-theme #cityInput::placeholder {
+    color: #999999 !important;
+}
+
+/* КНОПКИ В СВЕТЛОЙ ТЕМЕ */
+body.light-theme #searchBtn,
+body.light-theme .mic-btn,
+body.light-theme .location-btn,
+body.light-theme .export-pdf-btn,
+body.light-theme .next-fact-btn,
+body.light-theme .swap-btn,
+body.light-theme .small-search button {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: white !important;
+}
+
+/* ИСТОРИЯ ПОИСКА */
+body.light-theme .history-btn {
+    background: #e0e0e8 !important;
+    color: #1a1a2e !important;
+    border: 1px solid #cccccc !important;
+}
+
+body.light-theme .history-btn:hover {
+    background: #d0d0d8 !important;
+}
+
+/* НАВИГАЦИЯ */
+body.light-theme .nav-link {
+    color: #555555 !important;
+}
+
+body.light-theme .nav-link:hover {
+    background: rgba(0, 0, 0, 0.05) !important;
+    color: #8b5cf6 !important;
+}
+
+body.light-theme .nav-link.active {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: white !important;
+}
+
+/* ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ */
+body.light-theme .theme-toggle {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ЧАСЫ */
+body.light-theme .live-clock {
+    background: rgba(0, 0, 0, 0.05) !important;
+    color: #1a1a2e !important;
+}
+
+/* СОВЕТ ДНЯ */
+body.light-theme .weather-tip {
+    background: rgba(0, 0, 0, 0.03) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    color: #1a1a2e !important;
+}
+
+/* ГРАФИК — ТЁМНЫЙ ТЕКСТ И ЛИНИИ */
+body.light-theme .chart-container canvas {
+    filter: brightness(1) !important;
+}
+
+/* ГРАФИК Chart.js — ПЕРЕОПРЕДЕЛЯЕМ ЦВЕТА */
+body.light-theme canvas {
+    filter: none !important;
+}
+
+/* Текст внутри графика (если есть) */
+body.light-theme .chartjs-tooltip,
+body.light-theme .chartjs-tooltip-key {
+    color: #1a1a2e !important;
+}
+
+/* ТЕРМОМЕТР */
+body.light-theme .thermometer-bg {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme .thermometer-value {
+    color: #1a1a2e !important;
+}
+
+/* КАРТА */
+body.light-theme #map {
+    filter: brightness(0.95) contrast(1.05) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ФУТЕР */
+body.light-theme footer {
+    color: #888888 !important;
+}
+
+/* ТЕКСТОВОЕ ОПИСАНИЕ */
+body.light-theme .weather-text-card {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme .weather-text-icon {
+    color: #1a1a2e !important;
+}
+
+/* СТРАНИЦА СРАВНЕНИЯ */
+body.light-theme .compare-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.light-theme .vs-icon {
+    background: rgba(139, 92, 246, 0.15) !important;
+    color: #8b5cf6 !important;
+}
+
+/* СТРАНИЦА ФАКТОВ */
+body.light-theme .fact-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.light-theme .daily-fact {
+    background: rgba(0, 0, 0, 0.03) !important;
+}
+
+/* СТРАНИЦА О ПРОЕКТЕ */
+body.light-theme .tech-badge {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: white !important;
+}
+
+body.light-theme .stat-value {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+}
+
+/* ПРОГРЕСС-БАР */
+body.light-theme .progress-bar-bg {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ТОСТ-УВЕДОМЛЕНИЯ */
+body.light-theme .toast {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #1a1a2e !important;
+    border-left-color: #8b5cf6 !important;
+}
+
+/* АНИМАЦИИ В СВЕТЛОЙ ТЕМЕ */
+body.light-theme .weather-card::before {
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.03), transparent);
+}
+
+/* ИКОНКИ */
+body.light-theme .weather-desc span,
+body.light-theme .forecast-icon,
+body.light-theme .about-icon,
+body.light-theme .fact-icon {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* ГРАФИК Chart.js — ПРИНУДИТЕЛЬНЫЕ ЦВЕТА */
+body.light-theme .chartjs-render-monitor {
+    filter: brightness(1) !important;
+}
+
+/* ДЛЯ ГРАФИКА В СВЕТЛОЙ ТЕМЕ — ДЕЛАЕМ ЛИНИИ ТЁМНЫМИ */
+body.light-theme canvas + canvas {
+    filter: brightness(0.9) !important;
+}
+/* ===== ПРИНУДИТЕЛЬНЫЕ СТИЛИ ДЛЯ ГРАФИКА ===== */
+
+/* Убеждаемся, что график виден в светлой теме */
+body.light-theme .chart-container {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 15px;
+}
+
+/* Текст внутри графика */
+body.light-theme .chartjs-tooltip {
+    background: white !important;
+    color: #1a1a2e !important;
+    border: 1px solid #ddd !important;
+}
+
+/* Легенда графика */
+body.light-theme .chartjs-legend li span {
+    color: #1a1a2e !important;
+}
+
+/* Оси графика */
+body.light-theme canvas {
+    filter: none !important;
+}
+/* ===== ИСПРАВЛЕНИЕ ГРАФИКОВ И ТЕКСТА ДЛЯ ТЕЛЕФОНА ===== */
+
+/* График - делаем оси и текст видимыми */
+.chart-container {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-radius: 20px !important;
+    padding: 15px !important;
+    margin-top: 20px !important;
+}
+
+.chart-container h3 {
+    color: white !important;
+    text-align: center !important;
+    margin-bottom: 15px !important;
+    font-size: 1rem !important;
+}
+
+/* Переопределяем цвета для Chart.js */
+canvas {
+    background: transparent !important;
+}
+
+/* Стили для графика - принудительно белые цвета */
+.chartjs-render-monitor {
+    color: white !important;
+}
+
+/* Для всех страниц с графиками */
+#tempChart, #compareChart {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border-radius: 12px !important;
+    padding: 10px !important;
+}
+
+/* Текст внутри графика */
+.chartjs-tooltip {
+    background: rgba(0, 0, 0, 0.8) !important;
+    color: white !important;
+    border-radius: 8px !important;
+    padding: 5px 10px !important;
+}
+
+/* Оси графика - принудительно белые */
+canvas + .chartjs-render-monitor {
+    color: white !important;
+}
+
+/* Для телефона - увеличиваем график */
+@media (max-width: 600px) {
+    .chart-container canvas {
+        height: 180px !important;
+        width: 100% !important;
+    }
+    
+    .chart-container h3 {
+        font-size: 0.9rem !important;
+    }
+}
+
+/* ===== ДОПОЛНИТЕЛЬНЫЕ ЦВЕТА ДЛЯ ТЕКСТА ===== */
+
+/* Все тексты на странице - делаем белыми/светлыми */
+body, .container, .weather-card, .forecast-day, .about-card {
+    color: #ffffff !important;
+}
+
+/* Затемнённые блоки */
+.weather-card, .forecast-day, .about-card, .compare-card, .fact-card {
+    background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(236,72,153,0.3)) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* Текст в деталях */
+.detail-value, .detail-label {
+    color: white !important;
+}
+
+/* Текст в прогнозе */
+.forecast-date, .forecast-temp, .forecast-desc {
+    color: white !important;
+}
+
+/* Текст в сравнении */
+.compare-city-name, .compare-temp, .compare-desc, .compare-wind {
+    color: white !important;
+}
+
+/* Текст в фактах */
+.fact-text, .fact-number, .daily-fact-content {
+    color: #e0e0e0 !important;
+}
+
+/* Текст в описании погоды */
+.weather-text-content {
+    color: #d0d0d0 !important;
+}
+
+/* Часы */
+.live-clock {
+    color: #8b5cf6 !important;
+    background: rgba(255,255,255,0.1) !important;
+}
+
+/* История поиска */
+.history-btn {
+    color: white !important;
+    background: rgba(255,255,255,0.15) !important;
+}
+
+/* Инпуты */
+#cityInput {
+    color: white !important;
+    background: rgba(255,255,255,0.1) !important;
+}
+
+#cityInput::placeholder {
+    color: #aaa !important;
+}
+
+/* Совет дня */
+.weather-tip {
+    color: #ccc !important;
+    background: rgba(0,0,0,0.3) !important;
+}
+
+/* Футер */
+footer, footer p {
+    color: #888 !important;
+}
+/* ===== СВЕТЛАЯ ТЕМА ===== */
+body.light-theme {
+    background: linear-gradient(135deg, #e0d4ff, #f0e6ff) !important;
+}
+
+body.light-theme .container {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme .weather-card,
+body.light-theme .forecast-day,
+body.light-theme .about-card,
+body.light-theme .compare-card,
+body.light-theme .fact-card {
+    background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(236,72,153,0.15)) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme .city-name,
+body.light-theme .temp,
+body.light-theme .weather-desc,
+body.light-theme .detail-label,
+body.light-theme .detail-value,
+body.light-theme .forecast-date,
+body.light-theme .forecast-temp,
+body.light-theme .forecast-desc,
+body.light-theme .about-card h2,
+body.light-theme .about-card p,
+body.light-theme .tech-list li,
+body.light-theme .compare-city-name,
+body.light-theme .compare-temp {
+    color: #1a1a2e !important;
+}
+
+body.light-theme .header h1,
+body.light-theme .subtitle {
+    color: #333 !important;
+}
+
+body.light-theme .search-box {
+    background: #f0f0f0 !important;
+    border: 1px solid #ddd !important;
+}
+
+body.light-theme #cityInput {
+    color: #333 !important;
+    background: transparent !important;
+}
+
+body.light-theme #cityInput::placeholder {
+    color: #999 !important;
+}
+
+body.light-theme .history-btn {
+    background: #e0e0e0 !important;
+    color: #333 !important;
+}
+
+body.light-theme .weather-tip {
+    background: #e0e0e0 !important;
+    color: #555 !important;
+}
+
+body.light-theme footer p {
+    color: #888 !important;
+}
+
+body.light-theme .live-clock {
+    background: #e0e0e0 !important;
+    color: #667eea !important;
+}
+
+body.light-theme .extra-info {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme .sun-item {
+    color: #333 !important;
+}
+
+body.light-theme .chart-container {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme .chart-container h3 {
+    color: #333 !important;
+}
+
+body.light-theme .thermometer-container {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme .thermometer-container h3 {
+    color: #333 !important;
+}
+
+body.light-theme .weather-text-card {
+    background: rgba(139,92,246,0.1) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-theme .weather-text-content {
+    color: #333 !important;
+}

@@ -1,10 +1,9 @@
-// ===== СРАВНЕНИЕ ГОРОДОВ (С ПОДДЕРЖКОЙ РУССКОГО ЯЗЫКА) =====
+// ===== СРАВНЕНИЕ ГОРОДОВ (ПОЛНАЯ ВЕРСИЯ) =====
 
 let compareChart = null;
 
-// Функция получения координат с поддержкой русского языка
+// Получение координат с поддержкой русского языка
 async function getCityCoordinates(city) {
-    // Пробуем найти город с русским названием
     const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=ru&format=json`;
     const response = await fetch(geoUrl);
     const data = await response.json();
@@ -17,42 +16,10 @@ async function getCityCoordinates(city) {
         };
     }
     
-    // Если не нашли с русским, пробуем транслитерацию популярных городов
     const translitMap = {
-        'москва': 'Moscow',
-        'санкт-петербург': 'Saint Petersburg',
-        'спб': 'Saint Petersburg',
-        'новосибирск': 'Novosibirsk',
-        'екатеринбург': 'Yekaterinburg',
-        'казань': 'Kazan',
-        'нижний новгород': 'Nizhny Novgorod',
-        'челябинск': 'Chelyabinsk',
-        'омск': 'Omsk',
-        'самара': 'Samara',
-        'ростов-на-дону': 'Rostov-on-Don',
-        'уфа': 'Ufa',
-        'красноярск': 'Krasnoyarsk',
-        'пермь': 'Perm',
-        'воронеж': 'Voronezh',
-        'волгоград': 'Volgograd',
-        'краснодар': 'Krasnodar',
-        'сочи': 'Sochi',
-        'владивосток': 'Vladivostok',
-        'иркутск': 'Irkutsk',
-        'тюмень': 'Tyumen',
-        'ярославль': 'Yaroslavl',
-        'тула': 'Tula',
-        'липецк': 'Lipetsk',
-        'киров': 'Kirov',
-        'чебоксары': 'Cheboksary',
-        'тверь': 'Tver',
-        'астрахань': 'Astrakhan',
-        'пенза': 'Penza',
-        'рязань': 'Ryazan',
-        'набережные челны': 'Naberezhnye Chelny',
-        'липецк': 'Lipetsk',
-        'киров': 'Kirov',
-        'благовещенск': 'Blagoveshchensk'
+        'москва': 'Moscow', 'санкт-петербург': 'Saint Petersburg', 'спб': 'Saint Petersburg',
+        'новосибирск': 'Novosibirsk', 'екатеринбург': 'Yekaterinburg', 'казань': 'Kazan',
+        'сочи': 'Sochi', 'владивосток': 'Vladivostok'
     };
     
     const lowerCity = city.toLowerCase();
@@ -68,7 +35,6 @@ async function getCityCoordinates(city) {
             };
         }
     }
-    
     return null;
 }
 
@@ -91,23 +57,13 @@ async function getWeatherData(city) {
 
 // Иконка погоды
 function getWeatherIcon(code) {
-    const icons = { 
-        0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️', 
-        45: '🌫️', 48: '🌫️', 51: '🌧️', 53: '🌧️', 
-        55: '🌧️', 61: '🌧️', 63: '🌧️', 65: '🌧️',
-        71: '❄️', 73: '❄️', 75: '❄️', 77: '❄️',
-        80: '⛈️', 81: '⛈️', 82: '⛈️', 95: '⛈️', 96: '⛈️', 99: '⛈️'
-    };
+    const icons = { 0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️', 45: '🌫️', 61: '🌧️', 71: '❄️', 80: '⛈️', 95: '⛈️' };
     return icons[code] || '🌡️';
 }
 
 // Описание погоды
 function getWeatherDesc(code) {
-    const desc = {
-        0: 'Ясно', 1: 'Ясно', 2: 'Облачно', 3: 'Пасмурно',
-        45: 'Туман', 48: 'Туман', 51: 'Морось', 61: 'Дождь',
-        71: 'Снег', 80: 'Ливень', 95: 'Гроза'
-    };
+    const desc = { 0: 'Ясно', 1: 'Ясно', 2: 'Облачно', 3: 'Пасмурно', 45: 'Туман', 61: 'Дождь', 71: 'Снег', 80: 'Ливень', 95: 'Гроза' };
     return desc[code] || 'Облачно';
 }
 
@@ -126,24 +82,25 @@ function updateCompareChart(city1, city2, temp1, temp2) {
                 data: [temp1, temp2],
                 backgroundColor: ['#8b5cf6', '#ec4899'],
                 borderRadius: 10,
-                borderWidth: 0
+                borderWidth: 0,
+                barPercentage: 0.6
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: true,
             plugins: {
-                legend: { labels: { color: 'white', font: { size: 12 } } },
-                tooltip: { backgroundColor: '#1a1a2e', titleColor: 'white', bodyColor: '#ccc' }
+                legend: { labels: { color: 'white', font: { size: 12, weight: 'bold' } } },
+                tooltip: { backgroundColor: 'rgba(0,0,0,0.8)', titleColor: 'white', bodyColor: '#ccc' }
             },
             scales: {
-                y: { 
-                    grid: { color: 'rgba(255,255,255,0.1)' }, 
-                    ticks: { color: 'white' },
+                y: {
+                    grid: { color: 'rgba(255,255,255,0.2)' },
+                    ticks: { color: 'white', stepSize: 5 },
                     title: { display: true, text: 'Температура (°C)', color: 'white' }
                 },
-                x: { 
-                    ticks: { color: 'white', font: { weight: 'bold', size: 14 } }
+                x: {
+                    ticks: { color: 'white', font: { weight: 'bold', size: 12 } }
                 }
             }
         }
@@ -179,12 +136,13 @@ async function loadCity(city, elementId) {
         return data;
         
     } catch (error) {
+        console.error(error);
         element.innerHTML = '<div class="error-small">❌ Ошибка подключения</div>';
         return null;
     }
 }
 
-// Обновление всего сравнения
+// Обновление сравнения
 async function updateCompare() {
     const city1 = document.getElementById('city1Input').value.trim();
     const city2 = document.getElementById('city2Input').value.trim();
@@ -195,7 +153,6 @@ async function updateCompare() {
         return;
     }
     
-    // Показываем оба результата
     const [data1, data2] = await Promise.all([
         loadCity(city1, 'city1Result'),
         loadCity(city2, 'city2Result')
@@ -209,7 +166,7 @@ async function updateCompare() {
     }
 }
 
-// Автоматическая загрузка при вводе с задержкой
+// Автоматический поиск при вводе
 let searchTimeout;
 function onInputChange() {
     clearTimeout(searchTimeout);
@@ -218,14 +175,12 @@ function onInputChange() {
     }, 500);
 }
 
-// Обработчики событий
+// Обработчики
 document.getElementById('searchCity1Btn').onclick = updateCompare;
 document.getElementById('searchCity2Btn').onclick = updateCompare;
-
 document.getElementById('city1Input').addEventListener('input', onInputChange);
 document.getElementById('city2Input').addEventListener('input', onInputChange);
 
-// Кнопка обмена городами
 document.getElementById('swapBtn').onclick = () => {
     const city1 = document.getElementById('city1Input').value;
     const city2 = document.getElementById('city2Input').value;
@@ -234,5 +189,4 @@ document.getElementById('swapBtn').onclick = () => {
     updateCompare();
 };
 
-// При загрузке страницы показываем сравнение
 updateCompare();

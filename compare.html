@@ -2,31 +2,20 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Weatherly | Сравнение</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherly | Сравнение городов</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
     <div class="dark-bg"></div>
-    <div class="stars-field">
-        <div class="star-layer layer1"></div>
-        <div class="star-layer layer2"></div>
-        <div class="star-layer layer3"></div>
-    </div>
+    <div class="stars-field"><div class="star-layer layer1"></div><div class="star-layer layer2"></div><div class="star-layer layer3"></div></div>
     <div class="moon"><div class="moon-crater"></div><div class="moon-glow"></div></div>
-
-    <div class="butterflies" id="butterflies"></div>
-    <div class="waves"><div class="wave"></div><div class="wave wave2"></div></div>
-    <div class="leaves" id="leaves"></div>
 
     <div class="container">
         <nav class="navbar">
-            <div class="logo">
-                <span class="logo-icon">🌙</span>
-                <span class="logo-text">Weatherly</span>
-            </div>
+            <div class="logo"><span class="logo-icon">🌙</span><span class="logo-text">Weatherly</span></div>
             <div class="nav-links">
                 <a href="index.html" class="nav-link">🏠</a>
                 <a href="forecast.html" class="nav-link">📅</a>
@@ -34,26 +23,22 @@
                 <a href="facts.html" class="nav-link">📚</a>
                 <a href="about.html" class="nav-link">ℹ️</a>
             </div>
-            <div class="theme-toggle" id="themeToggle">
-                <span class="theme-icon">🌙</span>
-            </div>
+            <div class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span></div>
         </nav>
 
         <div class="header">
-            <h1>⚖️ Сравнение</h1>
-            <p class="subtitle">Сравни два города</p>
+            <h1>⚖️ Сравнение погоды</h1>
+            <p class="subtitle">Сравни погоду в двух городах (можно писать по-русски)</p>
         </div>
 
         <div class="compare-container">
             <div class="compare-city">
                 <h3>📍 Город 1</h3>
                 <div class="search-box small-search">
-                    <input type="text" id="city1Input" placeholder="Москва" value="Москва">
+                    <input type="text" id="city1Input" placeholder="Например: Москва" value="Москва">
                     <button id="searchCity1Btn">🔍</button>
                 </div>
-                <div id="city1Result" class="compare-card">
-                    <div class="loading-small">Введите город</div>
-                </div>
+                <div id="city1Result" class="compare-card"><div class="loading-small">⏳ Введите город</div></div>
             </div>
 
             <div class="vs-divider">
@@ -64,12 +49,10 @@
             <div class="compare-city">
                 <h3>📍 Город 2</h3>
                 <div class="search-box small-search">
-                    <input type="text" id="city2Input" placeholder="СПб" value="Санкт-Петербург">
+                    <input type="text" id="city2Input" placeholder="Например: Санкт-Петербург" value="Санкт-Петербург">
                     <button id="searchCity2Btn">🔍</button>
                 </div>
-                <div id="city2Result" class="compare-card">
-                    <div class="loading-small">Введите город</div>
-                </div>
+                <div id="city2Result" class="compare-card"><div class="loading-small">⏳ Введите город</div></div>
             </div>
         </div>
 
@@ -78,88 +61,8 @@
             <canvas id="compareChart" width="400" height="200"></canvas>
         </div>
 
-        <footer><p>🌙 Weatherly | Сравнение городов | 2026</p></footer>
+        <footer><p>🌙 Сравнение погоды в реальном времени | 2026</p></footer>
     </div>
-
-    <script>
-        function createButterflies() {
-            const container = document.getElementById('butterflies');
-            if (!container) return;
-            for (let i = 0; i < 12; i++) {
-                const butterfly = document.createElement('div');
-                butterfly.className = 'butterfly';
-                butterfly.textContent = ['🦋', '🦋', '🦋', '🦋', '🦋'][Math.floor(Math.random() * 5)];
-                butterfly.style.left = Math.random() * 100 + '%';
-                butterfly.style.top = Math.random() * 100 + '%';
-                butterfly.style.animationDelay = Math.random() * 15 + 's';
-                butterfly.style.animationDuration = 12 + Math.random() * 10 + 's';
-                butterfly.style.fontSize = (Math.random() * 15 + 20) + 'px';
-                container.appendChild(butterfly);
-            }
-        }
-        
-        function createStars() {
-            for (let i = 0; i < 50; i++) {
-                const star = document.createElement('div');
-                star.className = 'twinkling-star';
-                star.style.position = 'fixed';
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.width = (Math.random() * 3 + 1) + 'px';
-                star.style.height = star.style.width;
-                star.style.backgroundColor = `rgba(255, 255, 255, ${Math.random() * 0.5 + 0.3})`;
-                star.style.borderRadius = '50%';
-                star.style.animationDelay = Math.random() * 3 + 's';
-                star.style.animationDuration = 1 + Math.random() * 2 + 's';
-                star.style.pointerEvents = 'none';
-                star.style.zIndex = '0';
-                document.body.appendChild(star);
-            }
-        }
-        
-        function createFloatingCircles() {
-            for (let i = 0; i < 15; i++) {
-                const circle = document.createElement('div');
-                circle.className = 'floating-circle';
-                circle.style.position = 'fixed';
-                circle.style.left = Math.random() * 100 + '%';
-                circle.style.top = Math.random() * 100 + '%';
-                circle.style.width = (Math.random() * 200 + 50) + 'px';
-                circle.style.height = circle.style.width;
-                circle.style.background = `radial-gradient(circle, rgba(${100 + Math.random() * 100}, ${50 + Math.random() * 100}, ${150 + Math.random() * 100}, 0.1), transparent)`;
-                circle.style.animationDelay = Math.random() * 8 + 's';
-                circle.style.animationDuration = 10 + Math.random() * 10 + 's';
-                circle.style.pointerEvents = 'none';
-                circle.style.zIndex = '0';
-                document.body.appendChild(circle);
-            }
-        }
-        
-        function createLeaves() {
-            const container = document.getElementById('leaves');
-            if (!container) return;
-            const leaves = ['🍃', '🍂', '🍁', '🍃', '🍂'];
-            for (let i = 0; i < 20; i++) {
-                const leaf = document.createElement('div');
-                leaf.className = 'leaf';
-                leaf.textContent = leaves[Math.floor(Math.random() * leaves.length)];
-                leaf.style.left = Math.random() * 100 + '%';
-                leaf.style.top = '-20px';
-                leaf.style.animationDelay = Math.random() * 15 + 's';
-                leaf.style.animationDuration = 6 + Math.random() * 5 + 's';
-                leaf.style.fontSize = (Math.random() * 15 + 15) + 'px';
-                leaf.style.opacity = Math.random() * 0.5 + 0.2;
-                container.appendChild(leaf);
-            }
-        }
-        
-        setTimeout(() => {
-            createButterflies();
-            createStars();
-            createFloatingCircles();
-            createLeaves();
-        }, 100);
-    </script>
 
     <script src="compare.js"></script>
 </body>
