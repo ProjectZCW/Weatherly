@@ -91,42 +91,47 @@ function getWeatherDesc(code) {
     return desc[code] || 'Облачно';
 }
 
-// Создание графика
 function createChart(dates, maxTemps, minTemps) {
     const ctx = document.getElementById('tempChart');
     if (!ctx) return;
     if (forecastChart) forecastChart.destroy();
+    
+    const isDark = document.body.classList.contains('dark');
+    const textColor = isDark ? '#ffffff' : '#1a1a2e';
+    const gridColor = isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.15)';
     
     forecastChart = new Chart(ctx, {
         type: 'line',
         data: {
             labels: dates,
             datasets: [
-                {
-                    label: 'Макс. температура',
-                    data: maxTemps,
-                    borderColor: '#ff6b6b',
-                    backgroundColor: 'rgba(255,107,107,0.1)',
+                { 
+                    label: '🌡️ Макс. температура', 
+                    data: maxTemps, 
+                    borderColor: '#ff6b6b', 
+                    backgroundColor: 'rgba(255,107,107,0.15)', 
                     borderWidth: 3,
-                    fill: true,
-                    tension: 0.3,
+                    fill: true, 
+                    tension: 0.3, 
                     pointBackgroundColor: '#ff6b6b',
-                    pointBorderColor: 'white',
-                    pointRadius: 5,
-                    pointHoverRadius: 7
+                    pointBorderColor: '#ffffff',
+                    pointRadius: 6,
+                    pointHoverRadius: 9,
+                    pointBorderWidth: 2
                 },
-                {
-                    label: 'Мин. температура',
-                    data: minTemps,
-                    borderColor: '#8b5cf6',
-                    backgroundColor: 'rgba(139,92,246,0.1)',
+                { 
+                    label: '❄️ Мин. температура', 
+                    data: minTemps, 
+                    borderColor: '#8b5cf6', 
+                    backgroundColor: 'rgba(139,92,246,0.15)', 
                     borderWidth: 3,
-                    fill: true,
-                    tension: 0.3,
+                    fill: true, 
+                    tension: 0.3, 
                     pointBackgroundColor: '#8b5cf6',
-                    pointBorderColor: 'white',
-                    pointRadius: 5,
-                    pointHoverRadius: 7
+                    pointBorderColor: '#ffffff',
+                    pointRadius: 6,
+                    pointHoverRadius: 9,
+                    pointBorderWidth: 2
                 }
             ]
         },
@@ -134,24 +139,60 @@ function createChart(dates, maxTemps, minTemps) {
             responsive: true,
             maintainAspectRatio: true,
             plugins: {
-                legend: { labels: { color: 'white', font: { size: 11 } } },
-                tooltip: { backgroundColor: 'rgba(0,0,0,0.8)', titleColor: 'white', bodyColor: '#ccc' }
+                legend: { 
+                    labels: { 
+                        color: textColor,
+                        font: { size: 12, weight: 'bold' },
+                        boxWidth: 15,
+                        padding: 15
+                    },
+                    position: 'top'
+                },
+                tooltip: {
+                    backgroundColor: isDark ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.95)',
+                    titleColor: isDark ? '#ffffff' : '#1a1a2e',
+                    bodyColor: isDark ? '#cccccc' : '#555555',
+                    borderColor: '#8b5cf6',
+                    borderWidth: 1,
+                    callbacks: {
+                        label: function(context) {
+                            const label = context.dataset.label || '';
+                            return `${label}: ${context.raw}°C`;
+                        }
+                    }
+                }
             },
             scales: {
-                y: {
-                    grid: { color: 'rgba(255,255,255,0.2)' },
-                    ticks: { color: 'white' },
-                    title: { display: true, text: 'Температура (°C)', color: 'white' }
+                y: { 
+                    grid: { color: gridColor, lineWidth: 1 }, 
+                    ticks: { 
+                        color: textColor,
+                        font: { size: 11, weight: 'bold' },
+                        stepSize: 5,
+                        callback: function(value) {
+                            return value + '°C';
+                        }
+                    },
+                    title: { 
+                        display: true, 
+                        text: 'Температура (°C)', 
+                        color: textColor,
+                        font: { size: 11, weight: 'bold' }
+                    }
                 },
-                x: {
-                    grid: { color: 'rgba(255,255,255,0.1)' },
-                    ticks: { color: 'white', font: { size: 10 } }
+                x: { 
+                    grid: { color: gridColor, lineWidth: 0.5 }, 
+                    ticks: { 
+                        color: textColor,
+                        font: { size: 10, weight: 'bold' }
+                    }
                 }
             }
         }
     });
+    
+    window.forecastChart = forecastChart;
 }
-
 // Основная функция прогноза
 async function getForecast(city) {
     if (!city.trim()) return;

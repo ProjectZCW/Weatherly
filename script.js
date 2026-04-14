@@ -1,4 +1,31 @@
-// ===== ПОЛНАЯ ВЕРСИЯ С АНИМАЦИЯМИ, ТЕРМОМЕТРОМ, ТОСТАМИ =====
+// ===== ОПТИМИЗАЦИЯ ЗАПРОСОВ =====
+// Ограничиваем частоту обновления часов
+let lastClockUpdate = 0;
+function optimizedClock() {
+    const now = Date.now();
+    if (now - lastClockUpdate >= 1000) {
+        lastClockUpdate = now;
+        const time = new Date().toLocaleTimeString('ru-RU', { hour12: false });
+        const clockElement = document.getElementById('clockTime');
+        if (clockElement) clockElement.textContent = time;
+    }
+    requestAnimationFrame(optimizedClock);
+}
+// Запускаем оптимизированные часы
+requestAnimationFrame(optimizedClock);
+
+// Отключаем невидимые анимации при сворачивании страницы
+document.addEventListener('visibilitychange', function() {
+    if (document.hidden) {
+        // Страница не видна - можно остановить тяжёлые операции
+        document.body.classList.add('page-hidden');
+    } else {
+        document.body.classList.remove('page-hidden');
+        // Обновляем погоду при возвращении
+        const city = document.getElementById('cityInput')?.value;
+        if (city && window.getWeather) window.getWeather(city);
+    }
+});
 
 let currentMap = null;
 let tempChart = null;
@@ -277,39 +304,85 @@ function initMap(lat, lon, cityName) {
     setTimeout(() => document.querySelectorAll('.leaflet-control-attribution').forEach(c => c.style.display = 'none'), 100);
 }
 
-// ========== ГРАФИК ==========
 function createChart(temps) {
     const ctx = document.getElementById('tempChart');
     if (!ctx) return;
     if (tempChart) tempChart.destroy();
+    
+    const isDark = document.body.classList.contains('dark');
+    const textColor = isDark ? '#ffffff' : '#1a1a2e';
+    const gridColor = isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.15)';
+    
     tempChart = new Chart(ctx, {
         type: 'line',
         data: {
             labels: ['День 1', 'День 2', 'День 3', 'День 4', 'День 5', 'День 6', 'День 7'],
             datasets: [{
-                label: 'Температура (°C)',
+                label: '🌡️ Температура (°C)',
                 data: temps,
-                borderColor: '#8b5cf6',
-                backgroundColor: 'rgba(139,92,246,0.2)',
+                borderColor: '#ff6b6b',
+                backgroundColor: 'rgba(255,107,107,0.2)',
                 borderWidth: 3,
                 fill: true,
-                tension: 0.4,
-                pointBackgroundColor: '#ec4899',
-                pointBorderColor: 'white',
-                pointRadius: 5,
-                pointHoverRadius: 7
+                tension: 0.3,
+                pointBackgroundColor: '#ff6b6b',
+                pointBorderColor: '#ffffff',
+                pointRadius: 6,
+                pointHoverRadius: 9,
+                pointBorderWidth: 2
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: true,
             plugins: {
-                legend: { labels: { color: 'white', font: { size: 12, weight: 'bold' } } },
-                tooltip: { backgroundColor: 'rgba(0,0,0,0.8)', titleColor: 'white', bodyColor: '#ccc' }
+                legend: { 
+                    labels: { 
+                        color: textColor,
+                        font: { size: 13, weight: 'bold' },
+                        boxWidth: 15,
+                        padding: 15
+                    },
+                    position: 'top'
+                },
+                tooltip: {
+                    backgroundColor: isDark ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.95)',
+                    titleColor: isDark ? '#ffffff' : '#1a1a2e',
+                    bodyColor: isDark ? '#cccccc' : '#555555',
+                    borderColor: '#ff6b6b',
+                    borderWidth: 1,
+                    callbacks: {
+                        label: function(context) {
+                            return `Температура: ${context.raw}°C`;
+                        }
+                    }
+                }
             },
             scales: {
-                y: { grid: { color: 'rgba(255,255,255,0.2)' }, ticks: { color: 'white', stepSize: 5 }, title: { display: true, text: 'Температура (°C)', color: 'white' } },
-                x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: 'white', font: { size: 10 } } }
+                y: { 
+                    grid: { color: gridColor, lineWidth: 1 }, 
+                    ticks: { 
+                        color: textColor,
+                        font: { size: 12, weight: 'bold' },
+                        stepSize: 5,
+                        callback: function(value) {
+                            return value + '°C';
+                        }
+                    },
+                    title: { 
+                        display: true, 
+                        text: 'Температура (°C)', 
+                        color: textColor,
+                        font: { size: 12, weight: 'bold' }
+                    }
+                },
+                x: { 
+                    grid: { color: gridColor, lineWidth: 0.5 }, 
+                    ticks: { 
+                        color: textColor,
+                        font: { size: 12, weight: 'bold' }
+                    }
+                }
             }
         }
     });
@@ -483,52 +556,6 @@ function checkOrientation() {
         document.body.classList.remove('portrait');
         document.body.classList.add('landscape');
     }
-    // ========== ТЁМНАЯ/СВЕТЛАЯ ТЕМА ДЛЯ ВСЕХ СТРАНИЦ ==========
-function initTheme() {
-    const savedTheme = localStorage.getItem('weatherlyTheme') || 'dark';
-    applyTheme(savedTheme);
-    
-    const themeToggle = document.getElementById('themeToggle');
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const newTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
-            applyTheme(newTheme);
-            localStorage.setItem('weatherlyTheme', newTheme);
-        });
-    }
-}
-
-function applyTheme(theme) {
-    if (theme === 'light') {
-        document.body.classList.add('light-theme');
-        document.body.classList.remove('dark-theme');
-        const toggle = document.getElementById('themeToggle');
-        if (toggle) toggle.querySelector('.theme-icon').textContent = '☀️';
-        
-        // Меняем фон
-        const darkBg = document.getElementById('dynamicBg');
-        if (darkBg) darkBg.style.background = 'radial-gradient(ellipse at 50% 50%, #e0d4ff, #f0e6ff)';
-        
-        // Меняем контейнер
-        const container = document.querySelector('.container');
-        if (container) container.style.background = 'rgba(255,255,255,0.95)';
-        
-    } else {
-        document.body.classList.add('dark-theme');
-        document.body.classList.remove('light-theme');
-        const toggle = document.getElementById('themeToggle');
-        if (toggle) toggle.querySelector('.theme-icon').textContent = '🌙';
-        
-        const darkBg = document.getElementById('dynamicBg');
-        if (darkBg) darkBg.style.background = 'radial-gradient(ellipse at 50% 50%, #1a1a3e, #0a0a1a)';
-        
-        const container = document.querySelector('.container');
-        if (container) container.style.background = 'rgba(10,10,26,0.85)';
-    }
-}
-
-// Вызываем при загрузке
-initTheme();
 }
 checkOrientation();
 window.addEventListener('resize', checkOrientation);

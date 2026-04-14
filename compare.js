@@ -67,44 +67,83 @@ function getWeatherDesc(code) {
     return desc[code] || 'Облачно';
 }
 
-// Обновление графика сравнения
 function updateCompareChart(city1, city2, temp1, temp2) {
     const ctx = document.getElementById('compareChart');
     if (!ctx) return;
     if (compareChart) compareChart.destroy();
+    
+    const isDark = document.body.classList.contains('dark');
+    const textColor = isDark ? '#ffffff' : '#1a1a2e';
+    const gridColor = isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.15)';
     
     compareChart = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: [city1, city2],
             datasets: [{
-                label: 'Температура (°C)',
+                label: '🌡️ Температура (°C)',
                 data: [temp1, temp2],
-                backgroundColor: ['#8b5cf6', '#ec4899'],
-                borderRadius: 10,
+                backgroundColor: ['#ff6b6b', '#8b5cf6'],
+                borderRadius: 12,
                 borderWidth: 0,
-                barPercentage: 0.6
+                barPercentage: 0.6,
+                categoryPercentage: 0.8
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: true,
             plugins: {
-                legend: { labels: { color: 'white', font: { size: 12, weight: 'bold' } } },
-                tooltip: { backgroundColor: 'rgba(0,0,0,0.8)', titleColor: 'white', bodyColor: '#ccc' }
+                legend: { 
+                    labels: { 
+                        color: textColor,
+                        font: { size: 13, weight: 'bold' }
+                    },
+                    position: 'top'
+                },
+                tooltip: {
+                    backgroundColor: isDark ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.95)',
+                    titleColor: isDark ? '#ffffff' : '#1a1a2e',
+                    bodyColor: isDark ? '#cccccc' : '#555555',
+                    borderColor: '#8b5cf6',
+                    borderWidth: 1,
+                    callbacks: {
+                        label: function(context) {
+                            return `Температура: ${context.raw}°C`;
+                        }
+                    }
+                }
             },
             scales: {
-                y: {
-                    grid: { color: 'rgba(255,255,255,0.2)' },
-                    ticks: { color: 'white', stepSize: 5 },
-                    title: { display: true, text: 'Температура (°C)', color: 'white' }
+                y: { 
+                    grid: { color: gridColor, lineWidth: 1 }, 
+                    ticks: { 
+                        color: textColor,
+                        font: { size: 12, weight: 'bold' },
+                        stepSize: 5,
+                        callback: function(value) {
+                            return value + '°C';
+                        }
+                    },
+                    title: { 
+                        display: true, 
+                        text: 'Температура (°C)', 
+                        color: textColor,
+                        font: { size: 12, weight: 'bold' }
+                    }
                 },
-                x: {
-                    ticks: { color: 'white', font: { weight: 'bold', size: 12 } }
+                x: { 
+                    grid: { display: false }, 
+                    ticks: { 
+                        color: textColor,
+                        font: { size: 13, weight: 'bold' }
+                    }
                 }
             }
         }
     });
+    
+    window.compareChart = compareChart;
 }
 
 // Загрузка данных для одного города

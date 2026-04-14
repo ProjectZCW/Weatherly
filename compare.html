@@ -2,15 +2,19 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Weatherly | Сравнение городов</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
-    <div class="dark-bg"></div>
-    <div class="stars-field"><div class="star-layer layer1"></div><div class="star-layer layer2"></div><div class="star-layer layer3"></div></div>
+    <div class="dark-bg" id="dynamicBg"></div>
+    <div class="stars-field">
+        <div class="star-layer layer1"></div>
+        <div class="star-layer layer2"></div>
+        <div class="star-layer layer3"></div>
+    </div>
     <div class="moon"><div class="moon-crater"></div><div class="moon-glow"></div></div>
 
     <div class="container">
@@ -23,7 +27,6 @@
                 <a href="facts.html" class="nav-link">📚</a>
                 <a href="about.html" class="nav-link">ℹ️</a>
             </div>
-            <div class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span></div>
         </nav>
 
         <div class="header">
@@ -64,6 +67,7 @@
         <footer><p>🌙 Сравнение погоды в реальном времени | 2026</p></footer>
     </div>
 
+    <script src="theme.js"></script>
     <script src="compare.js"></script>
 </body>
 </html>
